@@ -108,6 +108,6 @@ export const VALID_EDGES: string[][] = [
 
 /** Placeholder contact info — replace with real values later */
 export const CONTACT_INFO = {
-  email: 'hello@cubeaid.example.com',
-  instagram: '@cubeaid_official',
+  email: 'cubeaidofficial@gmail.com',
+  instagram: '@CubeAidOfficial',
 }
