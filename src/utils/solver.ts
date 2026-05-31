@@ -5,7 +5,7 @@ import { parseSolution } from './moveDescriptions'
 import type { ParsedMove } from '../types/cube'
 
 // Load solve.js side effects (adds initSolver and solve to Cube)
-import 'cubejs/lib/solve.js'
+// import 'cubejs/lib/solve.js'
 
 let solverReady = false
 let solverInitPromise: Promise<void> | null = null

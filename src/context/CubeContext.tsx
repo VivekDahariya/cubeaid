@@ -4,7 +4,13 @@ import { FACE_ENTRY_ORDER } from '../constants/colors'
 import { createEmptyCube } from '../utils/faceHelpers'
 import { validateCube } from '../utils/cubeValidation'
 import { convertToCubeJsString } from '../utils/cubeStateConversion'
-import { generateSolution, initSolver } from '../utils/solver'
+//import { generateSolution, initSolver } from '../utils/solver'
+
+
+const initSolver = async () => {}
+
+const generateSolution = async () => []
+
 
 interface CubeContextValue {
   stage: AppStage
