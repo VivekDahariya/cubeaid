@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cube-green: #22c55e;
+  --color-cube-red: #ef4444;
+  --color-cube-blue: #3b82f6;
+  --color-cube-orange: #f97316;
+  --color-cube-white: #f8fafc;
+  --color-cube-yellow: #eab308;
+}
+
+/* Base styles for CubeAid */
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background-color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
