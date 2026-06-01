@@ -5,7 +5,7 @@ import type { CubeColor, FaceKey } from '../types/cube'
  * Green = Front, Red = Right, Blue = Back, Orange = Left, White = Up, Yellow = Down
  */
 
-/** cubejs face letter for each color */
+/** Standard face letter for each color (U/R/F/D/L/B) */
 export const COLOR_TO_FACE_LETTER: Record<CubeColor, string> = {
   white: 'U',
   red: 'R',
@@ -15,7 +15,7 @@ export const COLOR_TO_FACE_LETTER: Record<CubeColor, string> = {
   blue: 'B',
 }
 
-/** Reverse mapping: cubejs letter → our color key */
+/** Reverse mapping: face letter → our color key */
 export const FACE_LETTER_TO_COLOR: Record<string, CubeColor> = {
   U: 'white',
   R: 'red',
@@ -68,7 +68,18 @@ export const FACE_TITLES: Record<FaceKey, string> = {
   yellow: 'Fill Yellow-Centered Face',
 }
 
-/** cubejs face string order: U, R, F, D, L, B */
+/** Hold instructions shown above each face entry grid */
+export const FACE_ORIENTATION_INSTRUCTIONS: Record<FaceKey, string> = {
+  green: 'Hold cube with White on top and Green facing you.',
+  red: 'Hold cube with White on top and Red facing you.',
+  blue: 'Hold cube with White on top and Blue facing you.',
+  orange: 'Hold cube with White on top and Orange facing you.',
+  white: 'Hold cube with the Green facing you. Fill the White face exactly as seen from above.',
+  yellow:
+    'Hold cube with Green facing you. Turn the cube upside down and fill the Yellow face exactly as seen.',
+}
+
+/** Solver facelet string order: U, R, F, D, L, B */
 export const CUBEJS_FACE_ORDER: FaceKey[] = [
   'white',
   'red',
@@ -76,34 +87,6 @@ export const CUBEJS_FACE_ORDER: FaceKey[] = [
   'yellow',
   'orange',
   'blue',
-]
-
-/** Valid corner piece color triplets (sorted for comparison) */
-export const VALID_CORNERS: string[][] = [
-  ['F', 'R', 'U'],
-  ['F', 'L', 'U'],
-  ['B', 'L', 'U'],
-  ['B', 'R', 'U'],
-  ['F', 'R', 'D'],
-  ['F', 'L', 'D'],
-  ['B', 'L', 'D'],
-  ['B', 'R', 'D'],
-]
-
-/** Valid edge piece color pairs (sorted for comparison) */
-export const VALID_EDGES: string[][] = [
-  ['R', 'U'],
-  ['F', 'U'],
-  ['L', 'U'],
-  ['B', 'U'],
-  ['R', 'D'],
-  ['F', 'D'],
-  ['L', 'D'],
-  ['B', 'D'],
-  ['F', 'R'],
-  ['F', 'L'],
-  ['B', 'L'],
-  ['B', 'R'],
 ]
 
 /** Placeholder contact info — replace with real values later */

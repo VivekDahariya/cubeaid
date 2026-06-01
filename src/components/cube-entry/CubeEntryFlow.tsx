@@ -3,12 +3,60 @@ import { Button } from '../ui/Button'
 import { ProgressSpinner } from '../ui/ProgressSpinner'
 import { FaceGrid } from './FaceGrid'
 import { ColorPalette } from './ColorPalette'
+import {
+  CubeOrientationReference,
+  OrientationWarningBanner,
+} from './CubeOrientationHelper'
+import { FaceOrientationCard } from './FaceOrientationCard'
 import { useCube } from '../../context/CubeContext'
 import {
   FACE_ENTRY_ORDER,
   FACE_TITLES,
 } from '../../constants/colors'
 import { isFaceComplete } from '../../utils/faceHelpers'
+
+function EntryNavigation({
+  currentFaceIndex,
+  isLastFace,
+  canGoNext,
+  canFinish,
+  onPrevious,
+  onClear,
+  onNext,
+}: {
+  currentFaceIndex: number
+  isLastFace: boolean
+  canGoNext: boolean
+  canFinish: boolean
+  onPrevious: () => void
+  onClear: () => void
+  onNext: () => void
+}) {
+  return (
+    <div className="flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3">
+      <Button
+        variant="secondary"
+        onClick={onPrevious}
+        disabled={currentFaceIndex === 0}
+        className="px-4 py-2"
+      >
+        Previous
+      </Button>
+
+      <Button variant="ghost" onClick={onClear} className="px-4 py-2">
+        Clear
+      </Button>
+
+      <Button
+        onClick={onNext}
+        disabled={!canGoNext && !canFinish}
+        className="min-w-[120px] px-5 py-2 shadow-lg shadow-slate-900/25"
+      >
+        {isLastFace ? 'Check Cube' : 'Next Face'}
+      </Button>
+    </div>
+  )
+}
 
 /** Step-by-step face entry flow — fixed order, no skipping */
 export function CubeEntryPage() {
@@ -38,69 +86,81 @@ export function CubeEntryPage() {
     }
   }
 
+  const navProps = {
+    currentFaceIndex,
+    isLastFace,
+    canGoNext,
+    canFinish,
+    onPrevious: goToPreviousFace,
+    onClear: clearCurrentFace,
+    onNext: handleNext,
+  }
+
   return (
-    <PageLayout>
-      <div className="flex flex-col items-center gap-6">
-        {/* Progress indicator */}
-        <div className="flex items-center gap-2">
-          {FACE_ENTRY_ORDER.map((key, i) => (
-            <div
-              key={key}
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                i === currentFaceIndex
-                  ? 'bg-slate-900 scale-125'
-                  : i < currentFaceIndex
-                    ? 'bg-green-500'
-                    : 'bg-slate-300'
-              }`}
-              aria-hidden="true"
-            />
-          ))}
+    <PageLayout showFooter={false}>
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 py-2 sm:gap-4">
+        {/* Header */}
+        <header className="flex flex-col items-center gap-1 text-center">
+          <div className="flex items-center gap-1.5">
+            {FACE_ENTRY_ORDER.map((key, i) => (
+              <div
+                key={key}
+                className={`rounded-full transition-all ${
+                  i === currentFaceIndex
+                    ? 'h-2.5 w-2.5 bg-slate-900 ring-2 ring-slate-900/20 ring-offset-1'
+                    : i < currentFaceIndex
+                      ? 'h-2 w-2 bg-green-500'
+                      : 'h-2 w-2 bg-slate-300'
+                }`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+          <p className="text-xs font-medium text-slate-500">
+            Face {currentFaceIndex + 1} of {FACE_ENTRY_ORDER.length}
+          </p>
+          <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">
+            {FACE_TITLES[currentFaceKey]}
+          </h1>
+        </header>
+
+        {/* Desktop: 2-column — cube left, tools right */}
+        <div className="hidden lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-6">
+          <div className="flex flex-col items-center gap-3">
+            <FaceGrid face={faces[currentFaceKey]} onPaint={paintSticker} />
+            <EntryNavigation {...navProps} />
+          </div>
+
+          <aside className="flex flex-col gap-2.5 rounded-xl border border-slate-200/80 bg-white/50 p-3.5">
+            <ColorPalette selectedColor={selectedColor} onSelect={setSelectedColor} />
+            <FaceOrientationCard faceKey={currentFaceKey} />
+            <CubeOrientationReference />
+            <OrientationWarningBanner />
+          </aside>
         </div>
 
-        <p className="text-sm font-medium text-slate-500">
-          Face {currentFaceIndex + 1} of {FACE_ENTRY_ORDER.length}
-        </p>
+        {/* Mobile: single column — cube first */}
+        <div className="flex flex-col items-center gap-3 lg:hidden">
+          <div className="w-full max-w-xs">
+            <ColorPalette selectedColor={selectedColor} onSelect={setSelectedColor} />
+          </div>
 
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-          {FACE_TITLES[currentFaceKey]}
-        </h1>
+          <FaceGrid face={faces[currentFaceKey]} onPaint={paintSticker} />
 
-        <p className="max-w-sm text-center text-sm text-slate-500">
-          Select a color below, then click squares to paint. The center sticker is locked.
-        </p>
+          <EntryNavigation {...navProps} />
 
-        <ColorPalette
-          selectedColor={selectedColor}
-          onSelect={setSelectedColor}
-        />
-
-        <FaceGrid face={faces[currentFaceKey]} onPaint={paintSticker} />
-
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button
-            variant="secondary"
-            onClick={goToPreviousFace}
-            disabled={currentFaceIndex === 0}
-          >
-            Previous Face
-          </Button>
-
-          <Button variant="ghost" onClick={clearCurrentFace}>
-            Clear Face
-          </Button>
-
-          <Button
-            onClick={handleNext}
-            disabled={!canGoNext && !canFinish}
-          >
-            {isLastFace ? 'Check Cube' : 'Next Face'}
-          </Button>
+          <div className="w-full max-w-xs space-y-2">
+            <FaceOrientationCard faceKey={currentFaceKey} />
+            <CubeOrientationReference />
+            <OrientationWarningBanner />
+          </div>
         </div>
 
-        <Button variant="ghost" onClick={() => setStage('landing')} className="mt-2">
-          ← Back to Home
-        </Button>
+        <div className="flex justify-center pt-1">
+          <Button variant="ghost" onClick={() => setStage('landing')} className="py-1.5 text-xs">
+            ← Back to Home
+          </Button>
+        </div>
       </div>
     </PageLayout>
   )

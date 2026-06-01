@@ -37,7 +37,7 @@ export function parseMove(token: string): ParsedMove {
 
 /**
  * Parse a full solution string into an array of moves.
- * cubejs returns space-separated tokens like "R U R' F'".
+ * Solver returns space-separated tokens like "R U R' F'".
  */
 export function parseSolution(algorithm: string): ParsedMove[] {
   return algorithm
@@ -48,12 +48,11 @@ export function parseSolution(algorithm: string): ParsedMove[] {
 }
 
 /**
- * Apply a single move to a cubejs facelet string.
+ * Apply a single move to a facelet string.
  * Used by the virtual cube to show cumulative state at each step.
  */
 export function applyMoveToFacelets(facelets: string, move: ParsedMove): string {
-  // Dynamic import avoided — we apply moves via cubejs in the solver module.
-  // This is a lightweight re-export hook; actual application uses cubejs Cube.move().
+  // Actual application is handled via rubik-solver in solver.ts (applyMoves).
   void facelets
   void move
   return facelets

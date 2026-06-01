@@ -14,7 +14,7 @@ interface VirtualCubeProps {
   appliedMoves: ParsedMove[]
 }
 
-/** Map cubejs face letter to 3D axis normal direction */
+/** Map face letter to 3D axis normal direction */
 const FACE_NORMALS: Record<string, THREE.Vector3> = {
   U: new THREE.Vector3(0, 1, 0),
   D: new THREE.Vector3(0, -1, 0),

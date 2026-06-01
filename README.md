@@ -6,7 +6,7 @@ A manual Rubik's Cube solver — no camera, no scanning errors, just accurate st
 
 - **Manual cube input** — paint each face with a color palette
 - **Smart validation** — checks sticker counts, piece combinations, and solvability
-- **Kociemba solver** — powered by [cubejs](https://www.npmjs.com/package/cubejs)
+- **Kociemba solver** — powered by [rubik-solver](https://www.npmjs.com/package/rubik-solver)
 - **3D visualization** — Three.js virtual cube shows each move
 - **Step-by-step guidance** — human-readable move descriptions
 
@@ -25,7 +25,7 @@ A manual Rubik's Cube solver — no camera, no scanning errors, just accurate st
 
 - React + TypeScript + Vite
 - Tailwind CSS
-- cubejs (Kociemba two-phase algorithm)
+- rubik-solver (Kociemba two-phase algorithm, ESM-native)
 - Three.js + React Three Fiber
 
 ## Development

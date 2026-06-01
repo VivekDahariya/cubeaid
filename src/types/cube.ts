@@ -5,7 +5,7 @@
 /** The six sticker colors on a standard Rubik's Cube */
 export type CubeColor = 'green' | 'red' | 'blue' | 'orange' | 'white' | 'yellow'
 
-/** Face keys used internally — mapped to cubejs face letters */
+/** Face keys used internally — mapped to standard face letters (U/R/F/D/L/B) */
 export type FaceKey = 'green' | 'red' | 'blue' | 'orange' | 'white' | 'yellow'
 
 /** A single face stored as 9 stickers (row-major, index 4 = center) */
@@ -22,7 +22,7 @@ export interface ValidationResult {
 
 /** Parsed move for step-by-step solving */
 export interface ParsedMove {
-  /** cubejs notation, e.g. "R", "U'", "F2" */
+  /** Standard notation, e.g. "R", "U'", "F2" */
   notation: string
   /** Human-readable description */
   description: string

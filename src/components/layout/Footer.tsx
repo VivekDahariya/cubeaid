@@ -1,8 +1,8 @@
-/** Shared page footer */
+/** Shared page footer — centered, minimal */
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
-      © {new Date().getFullYear()} CubeAid. All Rights Reserved.
+    <footer className="shrink-0 py-5 text-center text-xs text-slate-400 sm:py-6 sm:text-sm">
+      CubeAid © 2026
     </footer>
   )
 }

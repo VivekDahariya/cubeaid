@@ -4,18 +4,7 @@ import {
   CUBEJS_FACE_ORDER,
 } from '../constants/colors'
 
-/**
- * Convert a user-entered 3×3 face grid into 9 cubejs facelet letters.
- *
- * Grid layout (row-major, user view with correct global orientation):
- *   [0][1][2]  ← top row (toward Up for side faces, toward Back for White face)
- *   [3][4][5]  ← center locked
- *   [6][7][8]  ← bottom row (toward Down for side faces, toward Front for White face)
- *
- * When entering White (Up): green is at the bottom of the grid (indices 6,7,8).
- * When entering Yellow (Down): green is at the top of the grid (indices 0,1,2).
- * Side faces (Green/Red/Blue/Orange): white is at the top, yellow at the bottom.
- */
+/** Map a 3×3 face grid to 9 facelet letters via direct color lookup. */
 function faceGridToLetters(grid: (CubeColor | null)[]): string[] {
   return grid.map((color) => {
     if (!color) return '?'
@@ -24,11 +13,8 @@ function faceGridToLetters(grid: (CubeColor | null)[]): string[] {
 }
 
 /**
- * Build the 54-character facelet string required by cubejs.
- *
- * cubejs order: U R F D L B (9 stickers each, left-to-right top-to-bottom per face).
- * Our fixed orientation maps directly:
- *   White=U, Red=R, Green=F, Yellow=D, Orange=L, Blue=B
+ * Build the 54-character facelet string required by the solver.
+ * Face order: U R F D L B — White, Red, Green, Yellow, Orange, Blue.
  */
 export function convertToCubeJsString(faces: CubeFaces): string {
   const faceLetters: Record<FaceKey, string[]> = {
@@ -40,12 +26,12 @@ export function convertToCubeJsString(faces: CubeFaces): string {
     yellow: faceGridToLetters(faces.yellow),
   }
 
-  // Concatenate in cubejs face order
+  // Concatenate in standard solver face order
   return CUBEJS_FACE_ORDER.map((key) => faceLetters[key].join('')).join('')
 }
 
 /**
- * Parse a cubejs facelet string back into our six face grids.
+ * Parse a 54-char facelet string back into our six face grids.
  * Used by the 3D virtual cube to display the current state.
  */
 export function parseCubeJsString(faceletString: string): CubeFaces {

@@ -5,8 +5,4 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  optimizeDeps: {
-    // cubejs is a CommonJS package; pre-bundle it for the browser
-    include: ['cubejs'],
-  },
 })
