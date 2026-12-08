@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { CubeProvider, useCube } from './context/CubeContext'
+import { CubeProvider } from './context/CubeContext'
+import { useCube } from './context/useCube'
 import { LandingPage } from './components/landing/LandingPage'
 import {
   CubeEntryPage,

@@ -76,7 +76,7 @@ export const FACE_ORIENTATION_INSTRUCTIONS: Record<FaceKey, string> = {
   orange: 'Hold cube with White on top and Orange facing you.',
   white: 'Hold cube with the Green facing you. Fill the White face exactly as seen from above.',
   yellow:
-    'Hold cube with Green facing you. Turn the cube upside down and fill the Yellow face exactly as seen.',
+    'Turn the cube so Yellow faces you and Green is on top. Fill the Yellow face exactly as seen.',
 }
 
 /** Solver facelet string order: U, R, F, D, L, B */

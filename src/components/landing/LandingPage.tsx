@@ -1,11 +1,8 @@
 import { PageLayout } from '../layout/PageLayout'
 import { Button } from '../ui/Button'
-import { useCube } from '../../context/CubeContext'
-import {
-  ContactsModal,
-  WhatsNewModal,
-  useLandingModals,
-} from './LandingModals'
+import { useCube } from '../../context/useCube'
+import { ContactsModal, WhatsNewModal } from './LandingModals'
+import { useLandingModals } from './useLandingModals'
 import { LandingNav } from './LandingNav'
 
 const LOGO_COLORS = ['#22c55e', '#ef4444', '#3b82f6', '#f97316']

@@ -1,5 +1,7 @@
 import type { CubeColor, CubeFaces, ValidationResult } from '../types/cube'
 import { COLOR_TO_FACE_LETTER, FACE_ENTRY_ORDER } from '../constants/colors'
+import { convertToCubeJsString } from './cubeStateConversion'
+import { findPieceErrors } from './cubePieces'
 
 /** Count stickers of each color across all faces */
 function countColors(faces: CubeFaces): Record<CubeColor, number> {
@@ -23,7 +25,9 @@ function countColors(faces: CubeFaces): Record<CubeColor, number> {
 
 /**
  * Run validation on the manually entered cube.
- * Only performs fast structural checks.
+ * Checks stickers, centers and colour counts first. If those pass, checks that
+ * the stickers form real, unique pieces with a possible twist, flip and parity
+ * (see cubePieces.ts) so impossible cubes never reach the solver.
  */
 export function validateCube(faces: CubeFaces): ValidationResult {
   const reasons: string[] = []
@@ -70,6 +74,12 @@ export function validateCube(faces: CubeFaces): ValidationResult {
     } else if (count > 9) {
       reasons.push(`Too Many ${label} Stickers`)
     }
+  }
+
+  // 4. Piece checks. Only run once every square is filled with the right
+  // counts; otherwise they would just repeat the problems listed above.
+  if (reasons.length === 0) {
+    reasons.push(...findPieceErrors(convertToCubeJsString(faces)))
   }
 
   return {

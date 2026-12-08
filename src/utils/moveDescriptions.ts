@@ -18,7 +18,7 @@ export function parseMove(token: string): ParsedMove {
   const suffix = token.slice(1)
   const faceName = FACE_NAMES[face] ?? face
 
-  let turns: 1 | -1 | 2 = 1
+  let turns: 1 | -1 | 2
   let description: string
 
   if (suffix === "'") {

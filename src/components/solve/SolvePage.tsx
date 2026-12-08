@@ -1,8 +1,8 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { PageLayout } from '../layout/PageLayout'
 import { Button } from '../ui/Button'
 import { VirtualCube } from './VirtualCube'
-import { useCube } from '../../context/CubeContext'
+import { useCube } from '../../context/useCube'
 
 /** Step-by-step solve screen with 3D cube and move instructions */
 export function SolvePage() {
@@ -17,10 +17,17 @@ export function SolvePage() {
 
   const totalSteps = solution.length
   const currentMove = solution[currentStep]
+  // Moves the user has already completed BEFORE this step. The 3D cube shows
+  // the state their physical cube should be in right now, so they can compare
+  // it and then perform the current move. (Including the current move here
+  // would show the cube one move ahead of the user.)
   const appliedMoves = useMemo(
-    () => solution.slice(0, currentStep + 1),
+    () => solution.slice(0, currentStep),
     [solution, currentStep],
   )
+
+  // Bumped by the "Replay Move" button to play the current move's animation again
+  const [replayCount, setReplayCount] = useState(0)
 
   const isLastStep = currentStep === totalSteps - 1
 
@@ -47,7 +54,17 @@ export function SolvePage() {
         </div>
 
         {/* 3D virtual cube */}
-        <VirtualCube faceletString={faceletString} appliedMoves={appliedMoves} />
+        <VirtualCube
+          faceletString={faceletString}
+          appliedMoves={appliedMoves}
+          currentMove={currentMove}
+          replayKey={replayCount}
+        />
+        <div className="-mt-3 flex justify-center">
+          <Button variant="ghost" onClick={() => setReplayCount((n) => n + 1)} className="py-1.5 text-xs">
+            ↻ Replay Move
+          </Button>
+        </div>
 
         {/* User instructions */}
         <div className="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm text-slate-600">

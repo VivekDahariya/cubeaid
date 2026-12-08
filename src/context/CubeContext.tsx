@@ -1,39 +1,11 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import type { AppStage, CubeFaces, FaceKey, FaceStickers, ParsedMove, ValidationResult } from '../types/cube'
+import { CubeContext } from './cubeContextValue'
 import { FACE_ENTRY_ORDER } from '../constants/colors'
 import { createEmptyCube } from '../utils/faceHelpers'
 import { validateCube } from '../utils/cubeValidation'
 import { convertToCubeJsString } from '../utils/cubeStateConversion'
 import { generateSolution, initSolver } from '../utils/solver'
-
-
-interface CubeContextValue {
-  stage: AppStage
-  faces: CubeFaces
-  currentFaceIndex: number
-  currentFaceKey: FaceKey
-  selectedColor: FaceKey | null
-  validation: ValidationResult | null
-  solution: ParsedMove[]
-  currentStep: number
-  setStage: (stage: AppStage) => void
-  setSelectedColor: (color: FaceKey | null) => void
-  paintSticker: (index: number) => void
-  clearCurrentFace: () => void
-  goToNextFace: () => void
-  goToPreviousFace: () => void
-  startValidation: () => Promise<void>
-  startSolutionGeneration: () => Promise<void>
-  resetToEntry: () => void
-  resetAll: () => void
-  startNewCube: () => void
-  goToStep: (step: number) => void
-  nextStep: () => void
-  previousStep: () => void
-  faceletString: string
-}
-
-const CubeContext = createContext<CubeContextValue | null>(null)
 
 export function CubeProvider({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<AppStage>('landing')
@@ -160,6 +132,13 @@ export function CubeProvider({ children }: { children: ReactNode }) {
     setCurrentStep((s) => Math.max(0, s - 1))
   }, [])
 
+  /** Replace all six faces at once (Quick Fill), back to the first face, no stale validation */
+  const loadFaces = useCallback((newFaces: CubeFaces) => {
+    setFaces(newFaces)
+    setCurrentFaceIndex(0)
+    setValidation(null)
+  }, [])
+
   const value = useMemo(
     () => ({
       stage,
@@ -184,6 +163,7 @@ export function CubeProvider({ children }: { children: ReactNode }) {
       goToStep,
       nextStep,
       previousStep,
+      loadFaces,
       faceletString,
     }),
     [
@@ -207,15 +187,10 @@ export function CubeProvider({ children }: { children: ReactNode }) {
       goToStep,
       nextStep,
       previousStep,
+      loadFaces,
       faceletString,
     ],
   )
 
   return <CubeContext.Provider value={value}>{children}</CubeContext.Provider>
-}
-
-export function useCube(): CubeContextValue {
-  const ctx = useContext(CubeContext)
-  if (!ctx) throw new Error('useCube must be used within CubeProvider')
-  return ctx
 }

@@ -8,7 +8,8 @@ import {
   OrientationWarningBanner,
 } from './CubeOrientationHelper'
 import { FaceOrientationCard } from './FaceOrientationCard'
-import { useCube } from '../../context/CubeContext'
+import { QuickFill } from './QuickFill'
+import { useCube } from '../../context/useCube'
 import {
   FACE_ENTRY_ORDER,
   FACE_TITLES,
@@ -134,7 +135,7 @@ export function CubeEntryPage() {
           <aside className="flex flex-col gap-2.5 rounded-xl border border-slate-200/80 bg-white/50 p-3.5">
             <ColorPalette selectedColor={selectedColor} onSelect={setSelectedColor} />
             <FaceOrientationCard faceKey={currentFaceKey} />
-            <CubeOrientationReference />
+            <CubeOrientationReference faceKey={currentFaceKey} faces={faces} />
             <OrientationWarningBanner />
           </aside>
         </div>
@@ -151,10 +152,12 @@ export function CubeEntryPage() {
 
           <div className="w-full max-w-xs space-y-2">
             <FaceOrientationCard faceKey={currentFaceKey} />
-            <CubeOrientationReference />
+            <CubeOrientationReference faceKey={currentFaceKey} faces={faces} />
             <OrientationWarningBanner />
           </div>
         </div>
+
+        <QuickFill />
 
         <div className="flex justify-center pt-1">
           <Button variant="ghost" onClick={() => setStage('landing')} className="py-1.5 text-xs">
